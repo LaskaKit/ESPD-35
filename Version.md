@@ -1,4 +1,9 @@
-### Version 3.2
+### Version 3.3
+- SD card detect connected to IO16 (solder jumper JP2, default closed, 10k pull-up)
+- BMI270 INT1 connected to IO1
+- BMI270 I2C address jumper (open 0x68 / short 0x69)
+- Silkscreen fixes (BMI270 address, display CS/DC, I2S pins, GAIN and charge current labels)
+#### Version 3.2
 - uSup connectors moved outside by 100 mil
 - Switch moved far from connectors
 - SHT40 moved.
