@@ -1,26 +1,35 @@
-![ESPD-3.5](https://github.com/LaskaKit/ESPD-35/blob/main/img/003.jpg)
+# How to make display work
 
-# ESPD 3.5" - Development board with ESP32 and great TFT display
+1. Download [CH343SER.EXE](http://www.wch-ic.com/search?t=all&q=CH9102) and install it.
 
-Don't you need a low-power board, but appreciate an active TFT display with a great viewing angle and quick connection of additional sensors and modules? What about ESPD-3.5"? Although it is a development kit, it is also suitable for fitting into the final product. The board has 4 mounting holes.
+2. Connect display to your PC and turn it on – V3.1 and newer with the ON/OFF switch, older versions with the button on the side of the device (**single press to turn on, long press to turn off**).
 
-The 3.5" display has a resolution of 480x320 px and the number of colors of individual pixels can be up to 65535, and it also has a touch and includes a microSD card slot where you can store a lot of pictures and icons - instructions on how to do [this can be found here](https://blog.laskakit.cz/jak-nahrat-fotku-ikonu-do-esp32-a-zobrazit-na-tft-displeji/).
+3. Open Device Manager (Start → Control Panel → Hardware and Sound → Device Manager) and find COM port number.
 
-In addition to the SD card slot, the board has a module with ESP32 supporting Wi-Fi and Bluetooth connectivity, a built-in programmer with CH9102, a charging circuit for a battery with a charging current of 400mA, 2x uŠup connector for connecting sensors (for example [SHT40 ](https://www.laskakit.cz/laskakit-sht40-senzor-teploty-a-vlhkosti-vzduchu/)- temperature/humidity, [SCD41 ](https://www.laskakit.cz/laskakit-scd41-senzor-co2--teploty-a-vlhkosti-vzduchu/)- CO2/temperature/humidity or [BME280](https://www.laskakit.cz/arduino-senzor-tlaku--teploty-a-vlhkosti-bme280/) - pressure/temperature/humidity).
+    ![COM_port](../img/COM_port.jpg)
 
-![ESPD-3.5 pinout](https://github.com/LaskaKit/ESPD-35/blob/main/img/ESPD-3.5-pinout.jpg)
+## Arduino IDE
+1. Download Github repository and look for project you want to try in [SW](../SW) folder.
+2. Open example with Arduino IDE and set appropriate COM port and board type.
+   
+    ![ArduinoIDE_set](../img/ArduinoIDE_set.png)
 
-The ESPD3.5" contains two buttons - RESET and Power ON/OFF - the button that turns the ESPD3.5" off (long press) and on (short press). The button is connected to GPIO35. You might also appreciate the 2x13 pin cavity rail where we connected the remaining ESP32 GPIO.
+3. Download necessary libraries.
+4. You always need to adjust TFT_eSPI library to specific display. We  already prepared configuration file for this display ([Setup300_ILI9488_ESPD-3_5_v2.h](Setup300_ILI9488_ESPD-3_5_v2.h)) or for version v3 and above ([Setup303_ILI9488_ESPD-3_5_v3.h](Setup303_ILI9488_ESPD-3_5_v3.h)).
+To use it, you need to copy this file to folder with your libraries: Arduino\libraries\TFT_eSPI\User_Setups.
+1. In file Arduino\libraries\TFT_eSPI\User_Setup_Select.h you need to add this line: `#include <User_Setups/Setup300_ILI9488_ESPD-3_5_v2.h>` or for version v3 and above `#include <User_Setups/Setup303_ILI9488_ESPD-3_5_v3.h>`. into this section: `#ifndef USER_SETUP_LOADED` and comment `#include <User_Setup.h>` as shown in the picture and save it.
+   
+   ![User_setup](../img/User_setup.png)
 
-The USB-C connector is used for both programming and charging the Lipolka. We also left a [place on the board for a 580mAh Lipol battery](https://www.laskakit.cz/geb-lipol-baterie-801454-580mah-3-7v-jst-ph-2-0/) - so it won't get in the way anywhere else.
-
-To measure the battery voltage, we also fitted a voltage divider connected to the battery and GPIO34 - don't forget to power the solder bridge.
-
-**You can buy ESPD35 on https://www.laskakit.cz/laskakit-espd-35-esp32-3-5-tft-ili9488-touch/**
-
-We have prepared some sample codes: https://github.com/LaskaKit/ESPD-35/tree/main/SW 
-
-And also a box to print on a 3D printer: https://github.com/LaskaKit/ESPD-35/tree/main/3D
-
-![ESPD-3.5](https://github.com/LaskaKit/ESPD-35/blob/main/img/001.jpg)
-![ESPD-3.5](https://github.com/LaskaKit/ESPD-35/blob/main/img/002.jpg)
+2. Define version of hardware in code, for examples with touch functionality.
+3. Upload the code.
+## Platform IO
+1. Download Github repository and look for project you want to try in [SW](https://github.com/LaskaKit/ESPD-35/tree/main/SW) folder.
+2. Open example with Platform IO. COM port should be set automaticaly.
+3. Libraries will be downloaded automatically, because of lib_deps in platformio.ini.
+4. You always need to adjust TFT_eSPI library to specific display. For Platform IO, we can use build flags, so no file editing is necessary. Everything is already set in platformio.ini of every example.
+    <p align="center">
+    <img src="../img/PlatformIO_set.png" height="500">
+    </p>
+5. Define version of hardware in code, for examples with touch functionality.
+6. Upload the code.

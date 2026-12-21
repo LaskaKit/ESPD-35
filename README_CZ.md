@@ -1,32 +1,35 @@
-![ESPD-3.5](https://github.com/LaskaKit/ESPD-35/blob/main/img/003.jpg)
+# Jak pracovat s displejem
 
-# ESPD 3.5" - Vývojová deska s ESP32 a skvělým TFT displejem
+1. Stáhnout [CH343SER.EXE](http://www.wch-ic.com/search?t=all&q=CH9102) a nainstalovat. Návod i na našem [blogu](https://www.laskakit.cz/arduino-navody/instalace-ovladace-prevodniku-usb-na-uart-ch340/).
 
-Nepotřebuješ low-power desku, ale oceníš aktivní TFT displej se skvělým pozorovaním úhlem a rychlým připojením dalších čidel a modulů? ESPD-3.5". 
-I když je to vývojový kit, je zároveň vhodný pro osazení do finálního produktu. Deska má 4 montážní díry. 
+2. Zapojit displej do PC a zapnout – od V3.1 vypínačem ON/OFF, starší verze tlačítkem na boku (**stisk pro zapnutí, dlouhý stisk pro vypnutí**).
 
-3.5" displej má rozlišení 480x320 px a počet barev jednotlivých pixelů může být až 65535 a navíc má i dotekovou 
-ESPD-3.5" obsahuje slot na microSD kartu, kam si můžeš uložit spoustu obrázků a ikon - návod jak na to [najdeš tady](https://blog.laskakit.cz/jak-nahrat-fotku-ikonu-do-esp32-a-zobrazit-na-tft-displeji/).
+3. Start – Systém – Správce zařízení (může být potřeba oprávnění správce) najít položku Porty (COM a LPT).
 
-Kromě slotu na SD kartu má deska samozřejmě modul s ESP32 podporující Wi-Fi i Bluetooth konektivitu, vestavěný programátor s CH9102, nabíjecí obvod pro akumulátor s nabíjecím
-proudem 400mA, 2x konektor uŠup pro připojení čidel (například [SHT40](https://www.laskakit.cz/laskakit-sht40-senzor-teploty-a-vlhkosti-vzduchu/) - teplota/vlhkost, 
-[SCD41](https://www.laskakit.cz/laskakit-scd41-senzor-co2--teploty-a-vlhkosti-vzduchu/) - CO2/teplota/vlhkost nebo [BME280](https://www.laskakit.cz/arduino-senzor-tlaku--teploty-a-vlhkosti-bme280/) - tlak/teplota/vlhkost).
+    ![COM_port](../img/COM_port.jpg)
 
-![ESPD-3.5 pinout](https://github.com/LaskaKit/ESPD-35/blob/main/img/ESPD-3.5-pinout.jpg)
+## Arduino IDE
+1. Stáhnout Github repository a otevřít příklad, který chcete zkusit ze složky [SW](../SW).
+2. Otevřít příklad pomocí Arduino IDE a nastavit správný COM port a typ desky.
+   
+    ![ArduinoIDE_set](../img/ArduinoIDE_set.png)
 
-ESPD3.5" obsahuje dvě tlačítka - RESET a Power ON/OFF - tlačítko, kterým ESPD3.5" vypneš (dlouhý stisk) a zapneš (krátký stisk). Tlačítko je připojeno k GPIO35.
-Ocenit bys mohl i dutinkovou lištu 2x13 pinů, kam jsme připojili zbylé GPIO ESP32.
+3. Stáhnout nezbytné knihovny.
+4. Knihovnu TFT_eSPI je vždy potřeba nastavit podle konkrétního displeje. Pro tento displej je už konfigurační soubor připravený ([Setup300_ILI9488_ESPD-3_5_v2.h](Setup300_ILI9488_ESPD-3_5_v2.h)) nebo pro verze v3 ([Setup303_ILI9488_ESPD-3_5_v3.h](Setup303_ILI9488_ESPD-3_5_v3.h)).
+Musí být pouze zkopírován do složky knihovny: Arduino\libraries\TFT_eSPI\User_Setups.
+5. V souboru Arduino\libraries\TFT_eSPI\User_Setup_Select.h je poté potřeba přidat řádek: `#include <User_Setups/Setup300_ILI9488_ESPD-3_5_v2.h>` nebo pro verze v3 `#include <User_Setups/Setup303_ILI9488_ESPD-3_5_v3.h>` do sekce: `#ifndef USER_SETUP_LOADED` a zakomentovat `#include <User_Setup.h>`, jak je znázorněno v obrázku níže.
+   
+   ![User_setup](../img/User_setup.png)
 
-USB-C konektor slouží jak k programování, tak i nabíjení Lipolky. 
-Na desce jsme nechali i místo pro [580mAh Lipol akumulátor](https://www.laskakit.cz/geb-lipol-baterie-801454-580mah-3-7v-jst-ph-2-0/) - aby nikde jinde nepřekážel. 
-
-K měření napětí akumulátoru jsme osadili i napěťový dělič připojený k akumulátoru a GPIO34 - nezapomeň propájet pájecí most. 
-
-**Deska je dostupná na https://www.laskakit.cz/laskakit-espd-35-esp32-3-5-tft-ili9488-touch/**
-
-Připravili jsme několik vzorových kódů: https://github.com/LaskaKit/ESPD-35/tree/main/SW
-
-A také krabičku k vytištěnní na 3D tiskárně: https://github.com/LaskaKit/ESPD-35/tree/main/3D
-
-![ESPD-3.5](https://github.com/LaskaKit/ESPD-35/blob/main/img/001.jpg)
-![ESPD-3.5](https://github.com/LaskaKit/ESPD-35/blob/main/img/002.jpg)
+6. Definovat verzi hardware v kódu pro příklady s funkcí dotyku.
+7. Nahrát kód.
+## Platform IO
+1. Stáhnout Github repository a otevřít příklad, který chcete zkusit ze složky [SW](../SW).
+2. Otevřít příklad pomocí Platform IO. COM port by měl být nastaven automaticky.
+3. Knihovny se stáhnou automaticky díky lib_deps v souboru platformio.ini.
+4. Knihovnu TFT_eSPI je vždy potřeba nastavit podle konkrétního displeje. V Platform IO můžeme opět použít build flags, takže není potřeba upravovat žádné soubory. Všechno je už nastaveno v platformio.ini v každém příkladu.
+    <p align="center">
+    <img src="../img/PlatformIO_set.png" height="500">
+    </p>
+5. Definovat verzi hardware v kódu pro příklady s funkcí dotyku.
+6. Nahrát kód.

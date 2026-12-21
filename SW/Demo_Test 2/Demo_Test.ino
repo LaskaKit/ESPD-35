@@ -891,7 +891,7 @@ const char *i2cName(uint8_t address)
 	case 0x29: return "TSL2561 / VL53L0X";
 	case 0x33: return "MLX90641 IR camera";
 	case 0x36: return "MAX17048 fuel gauge";
-	case 0x38: return "Touch FT5436";
+	case 0x38: return "Touch FT6236";
 	case 0x39: return "TSL2561 light";
 	case 0x3C:
 	case 0x3D: return "OLED display";
