@@ -53,7 +53,7 @@
  *
  *
  * Touch:
- * Chip used in board is FT5436, library: https://github.com/DustinWatts/FT6236
+ * Chip used in board is FT6236, library: https://github.com/DustinWatts/FT6236
  * Just changed CHIPID and VENDID
  * Library is included in the project so it does not need to be downloaded
  *
