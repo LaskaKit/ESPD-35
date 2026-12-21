@@ -1,0 +1,77 @@
+From a7daf85d249876ffa27c6a7367d34efa2562ed0a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 14:27:46 +0100
+Subject: [PATCH] SW README: V3 setup file name, power switch, new guide link
+
+---
+ SW/README.md    |  6 +++---
+ SW/README_CZ.md | 12 ++++++------
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/SW/README.md b/SW/README.md
+index 905ad65..a36a12b 100644
+--- a/SW/README.md
++++ b/SW/README.md
+@@ -2,7 +2,7 @@
+ 
+ 1. Download [CH343SER.EXE](http://www.wch-ic.com/search?t=all&q=CH9102) and install it.
+ 
+-2. Connect display to your PC and turn it on with button on the side of the device (**single press to turn on, long press to turn off**).
++2. Connect display to your PC and turn it on – V3.1 and newer with the ON/OFF switch, older versions with the button on the side of the device (**single press to turn on, long press to turn off**).
+ 
+ 3. Open Device Manager (Start → Control Panel → Hardware and Sound → Device Manager) and find COM port number.
+ 
+@@ -15,9 +15,9 @@
+     ![ArduinoIDE_set](../img/ArduinoIDE_set.png)
+ 
+ 3. Download necessary libraries.
+-4. You always need to adjust TFT_eSPI library to specific display. We  already prepared configuration file for this display ([Setup300_ILI9488_ESPD-3_5_v2.h](Setup300_ILI9488_ESPD-3_5_v2.h)) or for version v3 and above ([Setup300_ILI9488_ESPD-3_5_v3.h](https://github.com/LaskaKit/ESPD-35/blob/main/SW/Setup303_ILI9488_ESPD-3_5_v3.h)).
++4. You always need to adjust TFT_eSPI library to specific display. We  already prepared configuration file for this display ([Setup300_ILI9488_ESPD-3_5_v2.h](Setup300_ILI9488_ESPD-3_5_v2.h)) or for version v3 and above ([Setup303_ILI9488_ESPD-3_5_v3.h](Setup303_ILI9488_ESPD-3_5_v3.h)).
+ To use it, you need to copy this file to folder with your libraries: Arduino\libraries\TFT_eSPI\User_Setups.
+-1. In file Arduino\libraries\TFT_eSPI\User_Setup_Select.h you need to add this line: `#include <User_Setups/Setup300_ILI9488_ESPD-3_5_v2.h>` or for version v3 and above `#include <User_Setups/Setup300_ILI9488_ESPD-3_5_v3.h>`. into this section: `#ifndef USER_SETUP_LOADED` and comment `#include <User_Setup.h>` as shown in the picture and save it.
++1. In file Arduino\libraries\TFT_eSPI\User_Setup_Select.h you need to add this line: `#include <User_Setups/Setup300_ILI9488_ESPD-3_5_v2.h>` or for version v3 and above `#include <User_Setups/Setup303_ILI9488_ESPD-3_5_v3.h>`. into this section: `#ifndef USER_SETUP_LOADED` and comment `#include <User_Setup.h>` as shown in the picture and save it.
+    
+    ![User_setup](../img/User_setup.png)
+ 
+diff --git a/SW/README_CZ.md b/SW/README_CZ.md
+index 0d4088c..8fb9c4d 100644
+--- a/SW/README_CZ.md
++++ b/SW/README_CZ.md
+@@ -1,8 +1,8 @@
+ # Jak pracovat s displejem
+ 
+-1. Stáhnout [CH343SER.EXE](http://www.wch-ic.com/search?t=all&q=CH9102) a nainstalovat. Návod i na našem [blogu](https://blog.laskakit.cz/instalace-ovladace-prevodniku-usb-na-uart-ch340/).
++1. Stáhnout [CH343SER.EXE](http://www.wch-ic.com/search?t=all&q=CH9102) a nainstalovat. Návod i na našem [blogu](https://www.laskakit.cz/arduino-navody/instalace-ovladace-prevodniku-usb-na-uart-ch340/).
+ 
+-2. Zapojit displej do PC a zapnout tlačítkem na boku (**stisk pro zapnutí, dlouhý stisk pro vypnutí**).
++2. Zapojit displej do PC a zapnout – od V3.1 vypínačem ON/OFF, starší verze tlačítkem na boku (**stisk pro zapnutí, dlouhý stisk pro vypnutí**).
+ 
+ 3. Start – Systém – Správce zařízení (může být potřeba oprávnění správce) najít položku Porty (COM a LPT).
+ 
+@@ -15,9 +15,9 @@
+     ![ArduinoIDE_set](../img/ArduinoIDE_set.png)
+ 
+ 3. Stáhnout nezbytné knihovny.
+-4. Knihovnu TFE_eSPI je vždy potřeba nastavit podle konkrétního displeje. Pro tento displej je už konfigurační soubor připravený ([Setup300_ILI9488_ESPD-3_5_v2.h](Setup300_ILI9488_ESPD-3_5_v2.h)) nebo pro verze v3 ([Setup300_ILI9488_ESPD-3_5_v3.h](Setup300_ILI9488_ESPD-3_5_v3.h)).
++4. Knihovnu TFT_eSPI je vždy potřeba nastavit podle konkrétního displeje. Pro tento displej je už konfigurační soubor připravený ([Setup300_ILI9488_ESPD-3_5_v2.h](Setup300_ILI9488_ESPD-3_5_v2.h)) nebo pro verze v3 ([Setup303_ILI9488_ESPD-3_5_v3.h](Setup303_ILI9488_ESPD-3_5_v3.h)).
+ Musí být pouze zkopírován do složky knihovny: Arduino\libraries\TFT_eSPI\User_Setups.
+-5. V souboru Arduino\libraries\TFT_eSPI\User_Setup_Select.h je poté potřeba přidat řádek: `#include <User_Setups/Setup300_ILI9488_ESPD-3_5.h>` nebo pro verze v3 `#include <User_Setups/Setup300_ILI9488_ESPD-3_5_v3.h>` do sekce: `#ifndef USER_SETUP_LOADED` a zakomentovat `#include <User_Setup.h>`, jak je znázorněno v obrázku níže.
++5. V souboru Arduino\libraries\TFT_eSPI\User_Setup_Select.h je poté potřeba přidat řádek: `#include <User_Setups/Setup300_ILI9488_ESPD-3_5_v2.h>` nebo pro verze v3 `#include <User_Setups/Setup303_ILI9488_ESPD-3_5_v3.h>` do sekce: `#ifndef USER_SETUP_LOADED` a zakomentovat `#include <User_Setup.h>`, jak je znázorněno v obrázku níže.
+    
+    ![User_setup](../img/User_setup.png)
+ 
+@@ -25,9 +25,9 @@ Musí být pouze zkopírován do složky knihovny: Arduino\libraries\TFT_eSPI\Us
+ 7. Nahrát kód.
+ ## Platform IO
+ 1. Stáhnout Github repository a otevřít příklad, který chcete zkusit ze složky [SW](../SW).
+-2. Otevřít příklad pomocí Arduino IDE a nastavit správný COM port a typ desky. COM port by měl být nastaven automaticky.
++2. Otevřít příklad pomocí Platform IO. COM port by měl být nastaven automaticky.
+ 3. Knihovny se stáhnou automaticky díky lib_deps v souboru platformio.ini.
+-4. Knihovnu TFE_eSPI je vždy potřeba nastavit podle konkrétního displeje. V Platform IO můžeme opět použít build flags, takže není potřeba upravovat žádné soubory. Všechno je už nastaveno v platformio.ini v každém příkladu.
++4. Knihovnu TFT_eSPI je vždy potřeba nastavit podle konkrétního displeje. V Platform IO můžeme opět použít build flags, takže není potřeba upravovat žádné soubory. Všechno je už nastaveno v platformio.ini v každém příkladu.
+     <p align="center">
+     <img src="../img/PlatformIO_set.png" height="500">
+     </p>
+-- 
+2.43.0
+
