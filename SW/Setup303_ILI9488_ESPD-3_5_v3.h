@@ -17,7 +17,10 @@
 #define TFT_RST     -1          // RST is connectred to EN pin ESP32
 
 // Other pins and constants:
-#define POWER_OFF_PIN   16      // Pull LOW to switch board off
+#define POWER_OFF_PIN   16      // Only V3.0: pull LOW to switch board off (V3.1+ has ON/OFF switch, do not use)
+#define SD_DETECT_PIN   16      // Only V3.3+: microSD card detect (solder jumper JP2)
+#define BMI270_INT_PIN  1       // Only V3.3+: BMI270 INT1
+#define BMI270_ADDR     0x68    // V3.3+: 0x69 with BMI_ADDR jumper shorted
 #define TOUCH_INT       10      // Touch interrupt pin
 // I2C (µŠup and devices):
 #define I2C_SDA         42      // Data pin 
